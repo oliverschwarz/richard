@@ -1,5 +1,8 @@
 from pathlib import Path
 
+from mutagen.id3 import APIC
+from mutagen.mp3 import MP3
+
 from richard.generator import generate
 from tests.conftest import create_tagged_mp3
 
@@ -83,3 +86,25 @@ def test_generate_creates_output_dir(tmp_path: Path):
     generate(input_dir, output_dir)
     assert output_dir.exists()
     assert (output_dir / "index.html").exists()
+
+
+def test_generate_html_shows_cover_art(tmp_path: Path):
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
+    _create_site_md(input_dir)
+    mp3_path = create_tagged_mp3(input_dir / "ep_with_art.mp3")
+
+    # Add a fake APIC frame
+    audio = MP3(mp3_path)
+    audio.tags.add(
+        APIC(encoding=3, mime="image/jpeg", type=3, desc="Cover", data=b"\xff\xd8fake")
+    )
+    audio.save()
+
+    output_dir = tmp_path / "output"
+    generate(input_dir, output_dir)
+
+    html = (output_dir / "index.html").read_text()
+    assert 'class="episode-cover"' in html
+    assert "ep_with_art.jpg" in html
+    assert (output_dir / "ep_with_art.jpg").exists()

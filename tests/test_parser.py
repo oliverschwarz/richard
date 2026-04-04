@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 
 from richard.parser import parse_episode, parse_episodes
+from tests.conftest import create_ffmpeg_tagged_mp3
 
 
 def test_parse_episode_basic(sample_mp3: Path):
@@ -43,3 +44,31 @@ def test_parse_episodes_empty_dir(tmp_path: Path):
 def test_parse_episode_no_cover_art(sample_mp3: Path):
     episode = parse_episode(sample_mp3)
     assert episode.cover_art_path is None
+
+
+def test_parse_episode_txxx_description(tmp_path: Path):
+    mp3 = create_ffmpeg_tagged_mp3(
+        tmp_path / "ffmpeg_ep.mp3",
+        description="An ffmpeg-style description",
+    )
+    episode = parse_episode(mp3)
+    assert episode.description == "An ffmpeg-style description"
+
+
+def test_parse_episode_txxx_takes_priority_over_comm(tmp_path: Path):
+    """TXXX:description should be preferred over COMM when both exist."""
+    from mutagen.id3 import COMM, TXXX
+    from mutagen.mp3 import MP3
+
+    from tests.conftest import _create_minimal_mp3
+
+    mp3_path = tmp_path / "both.mp3"
+    _create_minimal_mp3(mp3_path)
+    audio = MP3(mp3_path)
+    audio.add_tags()
+    audio.tags.add(COMM(encoding=3, lang="eng", desc="", text=["Comment text"]))
+    audio.tags.add(TXXX(encoding=3, desc="description", text=["TXXX text"]))
+    audio.save()
+
+    episode = parse_episode(mp3_path)
+    assert episode.description == "TXXX text"

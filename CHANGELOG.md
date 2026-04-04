@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-04-04
+
+### Fixed
+
+- Episode descriptions now correctly read from `TXXX:description` ID3 frame (ffmpeg-style metadata), with fallback to `COMM` frame
+- Player no longer reserves bottom padding when hidden
+- `formatTime` in player now handles episodes longer than 60 minutes
+- Semantic HTML: player uses `role="region"` instead of `<footer>`
+
+### Added
+
+- Episode cover art displayed as thumbnails in the episode list
+- Visual indicator for currently playing episode (highlighted play button)
+- Whole episode card is now clickable to start playback
+- Focus-visible outlines on all interactive controls (keyboard accessibility)
+- Hover state on player play button
+- Larger seek bar thumb for better mobile touch targets (18px)
+- iOS safe area support for the sticky player
+
 ## [0.1.0] - 2026-04-04
 
 ### Added

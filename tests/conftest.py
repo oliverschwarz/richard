@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pytest
-from mutagen.id3 import COMM, TALB, TDRC, TIT2, TPE1, TRCK
+from mutagen.id3 import COMM, TALB, TDRC, TIT2, TPE1, TRCK, TXXX
 from mutagen.mp3 import MP3
 
 
@@ -36,6 +36,29 @@ def create_tagged_mp3(
     audio.tags.add(TDRC(encoding=3, text=[year]))
     audio.tags.add(TRCK(encoding=3, text=[track]))
     audio.tags.add(COMM(encoding=3, lang="eng", desc="", text=[comment]))
+    audio.save()
+    return path
+
+
+def create_ffmpeg_tagged_mp3(
+    path: Path,
+    title: str = "Test Episode",
+    artist: str = "Test Artist",
+    album: str = "Test Podcast",
+    year: str = "2026",
+    track: str = "1",
+    description: str = "An ffmpeg-style description",
+) -> Path:
+    """Create an MP3 with TXXX:description (ffmpeg-style metadata)."""
+    _create_minimal_mp3(path)
+    audio = MP3(path)
+    audio.add_tags()
+    audio.tags.add(TIT2(encoding=3, text=[title]))
+    audio.tags.add(TPE1(encoding=3, text=[artist]))
+    audio.tags.add(TALB(encoding=3, text=[album]))
+    audio.tags.add(TDRC(encoding=3, text=[year]))
+    audio.tags.add(TRCK(encoding=3, text=[track]))
+    audio.tags.add(TXXX(encoding=3, desc="description", text=[description]))
     audio.save()
     return path
 

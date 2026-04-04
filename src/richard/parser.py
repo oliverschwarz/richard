@@ -34,10 +34,14 @@ def parse_episode(path: Path) -> Episode:
         track_number = int(track_text) if track_text.isdigit() else None
 
     description = ""
-    for key in tags:
-        if key.startswith("COMM"):
-            description = str(tags[key])
-            break
+    txxx_desc = tags.get("TXXX:description")
+    if txxx_desc:
+        description = str(txxx_desc)
+    else:
+        for key in tags:
+            if key.startswith("COMM"):
+                description = str(tags[key])
+                break
 
     cover_art_path = None
     for key in tags:

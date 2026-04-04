@@ -11,9 +11,15 @@
 
     function formatTime(seconds) {
         var total = Math.floor(seconds);
-        var min = Math.floor(total / 60);
+        var hrs = Math.floor(total / 3600);
+        var min = Math.floor((total % 3600) / 60);
         var sec = total % 60;
-        return min + ":" + (sec < 10 ? "0" : "") + sec;
+        var pad = sec < 10 ? "0" : "";
+        if (hrs > 0) {
+            var padMin = min < 10 ? "0" : "";
+            return hrs + ":" + padMin + min + ":" + pad + sec;
+        }
+        return min + ":" + pad + sec;
     }
 
     function updatePlayButton() {
@@ -21,38 +27,72 @@
         playerPlay.setAttribute("aria-label", audio.paused ? "Play" : "Pause");
     }
 
-    function loadEpisode(src, title) {
+    function setActiveEpisode(article) {
+        var prev = document.querySelector(".episode.is-playing");
+        if (prev) {
+            prev.classList.remove("is-playing");
+            prev.querySelector(".episode-play").textContent = "\u25B6";
+        }
+        if (article) {
+            article.classList.add("is-playing");
+            article.querySelector(".episode-play").textContent = "\u275A\u275A";
+        }
+    }
+
+    function loadEpisode(article) {
+        var src = article.getAttribute("data-src");
+        var title = article.querySelector(".episode-title").textContent;
         audio.src = src;
         playerTitle.textContent = title;
         player.hidden = false;
-        audio.play();
+        document.body.classList.add("player-visible");
+        setActiveEpisode(article);
+        audio.play().catch(function () {});
     }
 
-    // Episode click handling via event delegation
+    // Episode click handling — whole card is clickable
     document.addEventListener("click", function (e) {
-        var button = e.target.closest(".episode-play");
-        if (!button) return;
-
-        var article = button.closest(".episode");
+        var article = e.target.closest(".episode");
         if (!article) return;
 
-        var src = article.getAttribute("data-src");
-        var title = article.querySelector(".episode-title").textContent;
-        loadEpisode(src, title);
+        // If clicking the currently playing episode, toggle play/pause
+        if (article.classList.contains("is-playing")) {
+            if (audio.paused) {
+                audio.play().catch(function () {});
+            } else {
+                audio.pause();
+            }
+            return;
+        }
+
+        loadEpisode(article);
     });
 
     // Player play/pause
     playerPlay.addEventListener("click", function () {
         if (audio.paused) {
-            audio.play();
+            audio.play().catch(function () {});
         } else {
             audio.pause();
         }
     });
 
     // Audio events
-    audio.addEventListener("play", updatePlayButton);
-    audio.addEventListener("pause", updatePlayButton);
+    audio.addEventListener("play", function () {
+        updatePlayButton();
+        var active = document.querySelector(".episode.is-playing");
+        if (active) {
+            active.querySelector(".episode-play").textContent = "\u275A\u275A";
+        }
+    });
+
+    audio.addEventListener("pause", function () {
+        updatePlayButton();
+        var active = document.querySelector(".episode.is-playing");
+        if (active) {
+            active.querySelector(".episode-play").textContent = "\u25B6";
+        }
+    });
 
     audio.addEventListener("timeupdate", function () {
         playerCurrent.textContent = formatTime(audio.currentTime);

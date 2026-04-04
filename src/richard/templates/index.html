@@ -21,6 +21,9 @@
         {% for episode in episodes %}
             <li>
                 <article class="episode" data-src="{{ episode.filename }}">
+                    {% if episode.cover_art_path %}
+                    <img class="episode-cover" src="{{ episode.cover_art_path }}" alt="" loading="lazy" width="80" height="80">
+                    {% endif %}
                     <button class="episode-play" type="button" aria-label="Play {{ episode.title }}">&#9654;</button>
                     <div class="episode-info">
                         <h2 class="episode-title">{{ episode.title }}</h2>
@@ -38,7 +41,7 @@
         </ol>
     </main>
 
-    <footer class="player" id="player" hidden>
+    <div role="region" aria-label="Audio player" class="player" id="player" hidden>
         <div class="player-inner">
             <button class="player-play" id="player-play" type="button" aria-label="Play">&#9654;</button>
             <div class="player-details">
@@ -52,7 +55,7 @@
             </div>
         </div>
         <audio id="audio" preload="metadata"></audio>
-    </footer>
+    </div>
 
     <script src="player.js"></script>
 </body>
