@@ -1,0 +1,25 @@
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass
+class Episode:
+    title: str
+    artist: str
+    album: str
+    date: date
+    duration: float
+    filename: str
+    track_number: int | None = None
+    description: str = ""
+    cover_art_path: str | None = None
+
+
+@dataclass
+class Site:
+    title: str
+    author: str
+    description: str
+    language: str
+    link: str
+    cover_image: str | None = None

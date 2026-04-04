@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <meta name="author" content="{{ site.author }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="feed.xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>{{ site.title }}</h1>
+        <p class="site-description">{{ site.description }}</p>
+        <p class="site-author">by {{ site.author }}</p>
+    </header>
+
+    <main>
+        <ol class="episode-list" reversed>
+        {% for episode in episodes %}
+            <li>
+                <article class="episode" data-src="{{ episode.filename }}">
+                    <button class="episode-play" type="button" aria-label="Play {{ episode.title }}">&#9654;</button>
+                    <div class="episode-info">
+                        <h2 class="episode-title">{{ episode.title }}</h2>
+                        <div class="episode-meta">
+                            <time datetime="{{ episode.date.isoformat() }}">{{ episode.date.strftime('%d %b %Y') }}</time>
+                            <span class="episode-duration">{{ episode.duration_formatted }}</span>
+                        </div>
+                        {% if episode.description %}
+                        <p class="episode-description">{{ episode.description }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+            </li>
+        {% endfor %}
+        </ol>
+    </main>
+
+    <footer class="player" id="player" hidden>
+        <div class="player-inner">
+            <button class="player-play" id="player-play" type="button" aria-label="Play">&#9654;</button>
+            <div class="player-details">
+                <span class="player-title" id="player-title"></span>
+                <div class="player-progress">
+                    <input type="range" id="player-seek" class="player-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+                </div>
+                <div class="player-time">
+                    <span id="player-current">0:00</span> / <span id="player-duration">0:00</span>
+                </div>
+            </div>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+    </footer>
+
+    <script src="player.js"></script>
+</body>
+</html>

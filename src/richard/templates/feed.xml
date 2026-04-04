@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>{{ site.title }}</title>
+        <link>{{ site.link }}</link>
+        <description>{{ site.description }}</description>
+        <language>{{ site.language }}</language>
+        <itunes:author>{{ site.author }}</itunes:author>
+        <itunes:summary>{{ site.description }}</itunes:summary>
+        <atom:link href="{{ site.link }}/feed.xml" rel="self" type="application/rss+xml"/>
+        {% if site.cover_image %}
+        <itunes:image href="{{ site.link }}/{{ site.cover_image }}"/>
+        <image>
+            <url>{{ site.link }}/{{ site.cover_image }}</url>
+            <title>{{ site.title }}</title>
+            <link>{{ site.link }}</link>
+        </image>
+        {% endif %}
+        {% for episode in episodes %}
+        <item>
+            <title>{{ episode.title }}</title>
+            <description>{{ episode.description }}</description>
+            <pubDate>{{ episode.pub_date }}</pubDate>
+            <enclosure url="{{ site.link }}/{{ episode.filename }}" type="audio/mpeg"/>
+            <itunes:author>{{ episode.artist }}</itunes:author>
+            <itunes:duration>{{ episode.duration_formatted }}</itunes:duration>
+            <itunes:summary>{{ episode.description }}</itunes:summary>
+            {% if episode.track_number %}
+            <itunes:episode>{{ episode.track_number }}</itunes:episode>
+            {% endif %}
+        </item>
+        {% endfor %}
+    </channel>
+</rss>
