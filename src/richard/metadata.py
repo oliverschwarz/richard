@@ -24,4 +24,5 @@ def parse_site_metadata(path: Path) -> Site:
         link=data["link"],
         cover_image=data.get("cover_image"),
         license=data.get("license", ""),
+        license_url=data.get("license_url", ""),
     )

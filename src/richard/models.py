@@ -26,3 +26,4 @@ class Site:
     link: str
     cover_image: str | None = None
     license: str = ""
+    license_url: str = ""

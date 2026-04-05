@@ -59,7 +59,8 @@ description: A podcast about interesting things
 language: en
 link: https://mypodcast.example.com
 cover_image: cover.jpg
-license: "CC BY 4.0 Jane Doe"
+license: CC BY 4.0 Jane Doe
+license_url: https://creativecommons.org/licenses/by/4.0/
 ---
 ```
 
@@ -71,7 +72,8 @@ license: "CC BY 4.0 Jane Doe"
 | `link` | Yes | Podcast website URL |
 | `language` | No | Language code (default: `en`) |
 | `cover_image` | No | Podcast cover image filename (see below) |
-| `license` | No | License line shown in the footer (e.g. `CC BY 4.0 Jane Doe`) |
+| `license` | No | License text shown in the footer (e.g. `CC BY 4.0 Jane Doe`) |
+| `license_url` | No | URL the license text links to |
 
 #### Cover image
 
@@ -79,7 +81,7 @@ The `cover_image` is used in the RSS feed (`<itunes:image>` and `<image>` tags) 
 
 #### License
 
-The `license` field controls the text shown in the site footer. If omitted, the footer defaults to "© {year} {author}". You can use any license string, for example `CC BY 4.0 Jane Doe` or `Copyleft 2026 Jane Doe`. For help choosing a license, see [Creative Commons](https://creativecommons.org/choose/) or [Choose a License](https://choosealicense.com/).
+The `license` field controls the text shown in the site footer. If omitted, the footer defaults to "© {year} {author}". If `license_url` is also set, the license text becomes a clickable link. For help choosing a license, see [Creative Commons](https://creativecommons.org/choose/) or [Choose a License](https://choosealicense.com/).
 
 ### 3. ID3 tags
 

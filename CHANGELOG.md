@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1-beta] - 2026-04-05
+
+### Added
+
+- Optional `license_url` field in site.md to link the license text
+
+### Changed
+
+- License field no longer requires YAML quotes
+
 ## [0.3.0-beta] - 2026-04-05
 
 ### Added
