@@ -10,6 +10,7 @@ class Episode:
     date: date
     duration: float
     filename: str
+    file_size: int = 0
     track_number: int | None = None
     description: str = ""
     cover_art_path: str | None = None

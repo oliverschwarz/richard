@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.3-beta] - 2026-04-05
+
+### Fixed
+
+- RSS feed: added required `length` attribute to `<enclosure>` tags
+- RSS feed: added `<guid>` to each episode item
+- RSS feed: added required `<itunes:explicit>` channel tag
+
 ## [0.3.2-beta] - 2026-04-05
 
 ### Fixed

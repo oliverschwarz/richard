@@ -64,4 +64,4 @@ def test_cli_version():
         text=True,
     )
     assert result.returncode == 0
-    assert "0.3.2-beta" in result.stdout
+    assert "0.3.3-beta" in result.stdout

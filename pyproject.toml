@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "richard"
-version = "0.3.2b1"
+version = "0.3.3b1"
 description = "A simple static website generator for podcast websites"
 readme = "README.md"
 license = {text = "MIT"}

@@ -9,6 +9,7 @@
         <language>{{ site.language }}</language>
         <itunes:author>{{ site.author }}</itunes:author>
         <itunes:summary>{{ site.description }}</itunes:summary>
+        <itunes:explicit>false</itunes:explicit>
         <atom:link href="{{ site.link }}/feed.xml" rel="self" type="application/rss+xml"/>
         {% if site.cover_image %}
         <itunes:image href="{{ site.link }}/{{ site.cover_image }}"/>
@@ -23,7 +24,8 @@
             <title>{{ episode.title }}</title>
             <description>{{ episode.description }}</description>
             <pubDate>{{ episode.pub_date }}</pubDate>
-            <enclosure url="{{ site.link }}/{{ episode.filename }}" type="audio/mpeg"/>
+            <guid isPermaLink="true">{{ site.link }}/{{ episode.filename }}</guid>
+            <enclosure url="{{ site.link }}/{{ episode.filename }}" length="{{ episode.file_size }}" type="audio/mpeg"/>
             <itunes:author>{{ episode.artist }}</itunes:author>
             <itunes:duration>{{ episode.duration_formatted }}</itunes:duration>
             <itunes:summary>{{ episode.description }}</itunes:summary>

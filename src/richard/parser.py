@@ -58,6 +58,7 @@ def parse_episode(path: Path) -> Episode:
         date=episode_date,
         duration=audio.info.length,
         filename=path.name,
+        file_size=path.stat().st_size,
         track_number=track_number,
         description=description,
         cover_art_data=cover_art_data,
