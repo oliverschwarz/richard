@@ -25,3 +25,4 @@ class Site:
     language: str
     link: str
     cover_image: str | None = None
+    license: str = ""

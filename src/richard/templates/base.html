@@ -24,7 +24,7 @@
             {% if has_privacy %}<a href="privacy.html">Privacy</a>{% endif %}
             <a href="feed.xml">RSS Feed</a>
         </nav>
-        <p class="footer-copy">&copy; {{ year }} {{ site.author }}</p>
+        <p class="footer-copy">{% if site.license %}{{ site.license }}{% else %}&copy; {{ year }} {{ site.author }}{% endif %}</p>
     </footer>
 
     <div role="region" aria-label="Audio player" class="player" id="player" hidden>

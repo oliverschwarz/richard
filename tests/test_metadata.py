@@ -28,6 +28,21 @@ def test_parse_site_metadata(tmp_path: Path):
     assert site.cover_image == "cover.jpg"
 
 
+def test_parse_site_metadata_license(tmp_path: Path):
+    site_md = tmp_path / "site.md"
+    site_md.write_text(
+        "---\n"
+        "title: My Podcast\n"
+        "author: Host\n"
+        "description: A podcast\n"
+        "link: https://example.com\n"
+        "license: CC BY 4.0 Janina and Oliver\n"
+        "---\n"
+    )
+    site = parse_site_metadata(site_md)
+    assert site.license == "CC BY 4.0 Janina and Oliver"
+
+
 def test_parse_site_metadata_defaults(tmp_path: Path):
     site_md = tmp_path / "site.md"
     site_md.write_text(
@@ -41,6 +56,7 @@ def test_parse_site_metadata_defaults(tmp_path: Path):
     site = parse_site_metadata(site_md)
     assert site.language == "en"
     assert site.cover_image is None
+    assert site.license == ""
 
 
 def test_parse_site_metadata_invalid_no_frontmatter(tmp_path: Path):

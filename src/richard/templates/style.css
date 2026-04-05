@@ -7,7 +7,7 @@
 }
 
 :root {
-    --color-bg: #F6DCAC;
+    --color-bg: #F5F0E8;
     --color-text: #01204E;
     --color-muted: #4a5568;
     --color-border: #E0D0A8;
@@ -21,22 +21,6 @@
     --font-sans: system-ui, -apple-system, sans-serif;
     --font-mono: ui-monospace, monospace;
     --player-height: 5.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-bg: #01204E;
-        --color-text: #F6DCAC;
-        --color-muted: #b8a88a;
-        --color-border: #0A2D5E;
-        --color-accent: #028391;
-        --color-hover: #FAA968;
-        --color-active: #F85525;
-        --color-surface: #011633;
-        --color-player-bg: #011633;
-        --color-player-text: #F6DCAC;
-        --color-player-track: rgba(246, 220, 172, 0.2);
-    }
 }
 
 body {

@@ -59,6 +59,7 @@ description: A podcast about interesting things
 language: en
 link: https://mypodcast.example.com
 cover_image: cover.jpg
+license: "CC BY 4.0 Jane Doe"
 ---
 ```
 
@@ -69,7 +70,16 @@ cover_image: cover.jpg
 | `description` | Yes | Podcast description |
 | `link` | Yes | Podcast website URL |
 | `language` | No | Language code (default: `en`) |
-| `cover_image` | No | Podcast cover image filename |
+| `cover_image` | No | Podcast cover image filename (see below) |
+| `license` | No | License line shown in the footer (e.g. `CC BY 4.0 Jane Doe`) |
+
+#### Cover image
+
+The `cover_image` is used in the RSS feed (`<itunes:image>` and `<image>` tags) and is required by most podcast directories. Use a square JPG or PNG, at least 1400x1400 pixels — Apple Podcasts and Spotify both require this minimum size. Place the image file in your content directory alongside the MP3 files.
+
+#### License
+
+The `license` field controls the text shown in the site footer. If omitted, the footer defaults to "© {year} {author}". You can use any license string, for example `CC BY 4.0 Jane Doe` or `Copyleft 2026 Jane Doe`. For help choosing a license, see [Creative Commons](https://creativecommons.org/choose/) or [Choose a License](https://choosealicense.com/).
 
 ### 3. ID3 tags
 

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0-beta] - 2026-04-05
+
+### Added
+
+- Configurable `license` field in site.md for footer text (CC-BY, copyleft, etc.)
+- Cover image documentation in README
+
+### Changed
+
+- Background color toned down to light warm beige (#F5F0E8)
+
+### Removed
+
+- Dark mode (will be revisited in a future release)
+
 ## [0.2.2] - 2026-04-05
 
 ### Fixed
