@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2-beta] - 2026-04-05
+
+### Fixed
+
+- Footer license link color now matches other footer links
+
 ## [0.3.1-beta] - 2026-04-05
 
 ### Added
