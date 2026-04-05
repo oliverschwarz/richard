@@ -362,6 +362,10 @@ footer {
         padding: 0 1.5rem 3rem;
     }
 
+    footer {
+        padding: 2rem 1.5rem;
+    }
+
     .episode-cover {
         width: 5rem;
         height: 5rem;
