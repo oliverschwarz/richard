@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-04-05
+
+### Added
+
+- Episode number displayed from ID3 track tag (e.g. "Ep. 3")
+- Retro color scheme with warm cream, teal, and navy palette
+- Automatic light/dark mode following system preference
+- Imprint and privacy pages rendered from optional markdown files
+- Site footer with navigation links (legal pages, RSS feed, copyright)
+- Title links to homepage on all pages
+- Shared base template for consistent layout across pages
+
+### Changed
+
+- Episode sorting now uses track number as tiebreaker for same-date episodes
+- Replaced minimal gray theme with retro color palette
+- Episode list changed from reversed ordered list to unordered list with explicit episode numbers
+
 ## [0.1.1] - 2026-04-04
 
 ### Fixed

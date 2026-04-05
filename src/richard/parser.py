@@ -43,10 +43,12 @@ def parse_episode(path: Path) -> Episode:
                 description = str(tags[key])
                 break
 
-    cover_art_path = None
+    cover_art_data = None
+    cover_art_mime = None
     for key in tags:
         if key.startswith("APIC"):
-            cover_art_path = _extract_cover_art(path, tags[key])
+            cover_art_data = tags[key].data
+            cover_art_mime = tags[key].mime
             break
 
     return Episode(
@@ -58,16 +60,9 @@ def parse_episode(path: Path) -> Episode:
         filename=path.name,
         track_number=track_number,
         description=description,
-        cover_art_path=cover_art_path,
+        cover_art_data=cover_art_data,
+        cover_art_mime=cover_art_mime,
     )
-
-
-def _extract_cover_art(mp3_path: Path, apic_frame) -> str:
-    """Extract cover art from an APIC frame and save next to the MP3."""
-    ext = ".jpg" if apic_frame.mime == "image/jpeg" else ".png"
-    cover_path = mp3_path.with_suffix(ext)
-    cover_path.write_bytes(apic_frame.data)
-    return cover_path.name
 
 
 def parse_episodes(directory: Path) -> list[Episode]:
@@ -75,5 +70,5 @@ def parse_episodes(directory: Path) -> list[Episode]:
     episodes = []
     for mp3_path in sorted(directory.glob("*.mp3")):
         episodes.append(parse_episode(mp3_path))
-    episodes.sort(key=lambda ep: ep.date, reverse=True)
+    episodes.sort(key=lambda ep: (ep.date, ep.track_number or 0), reverse=True)
     return episodes

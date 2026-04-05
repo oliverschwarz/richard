@@ -1,23 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ site.language }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.title }}</title>
-    <meta name="description" content="{{ site.description }}">
-    <meta name="author" content="{{ site.author }}">
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="feed.xml">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>{{ site.title }}</h1>
-        <p class="site-description">{{ site.description }}</p>
-        <p class="site-author">by {{ site.author }}</p>
-    </header>
+{% extends "base.html" %}
 
+{% block content %}
     <main>
-        <ol class="episode-list" reversed>
+        <ul class="episode-list">
         {% for episode in episodes %}
             <li>
                 <article class="episode" data-src="{{ episode.filename }}">
@@ -28,6 +13,7 @@
                     <div class="episode-info">
                         <h2 class="episode-title">{{ episode.title }}</h2>
                         <div class="episode-meta">
+                            {% if episode.track_number %}<span class="episode-number">Ep. {{ episode.track_number }}</span>{% endif %}
                             <time datetime="{{ episode.date.isoformat() }}">{{ episode.date.strftime('%d %b %Y') }}</time>
                             <span class="episode-duration">{{ episode.duration_formatted }}</span>
                         </div>
@@ -38,25 +24,6 @@
                 </article>
             </li>
         {% endfor %}
-        </ol>
+        </ul>
     </main>
-
-    <div role="region" aria-label="Audio player" class="player" id="player" hidden>
-        <div class="player-inner">
-            <button class="player-play" id="player-play" type="button" aria-label="Play">&#9654;</button>
-            <div class="player-details">
-                <span class="player-title" id="player-title"></span>
-                <div class="player-progress">
-                    <input type="range" id="player-seek" class="player-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-                </div>
-                <div class="player-time">
-                    <span id="player-current">0:00</span> / <span id="player-duration">0:00</span>
-                </div>
-            </div>
-        </div>
-        <audio id="audio" preload="metadata"></audio>
-    </div>
-
-    <script src="player.js"></script>
-</body>
-</html>
+{% endblock %}

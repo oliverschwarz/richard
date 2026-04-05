@@ -1,9 +1,11 @@
 import shutil
+from datetime import date
 from pathlib import Path
 
 from jinja2 import Environment, PackageLoader
 
 from richard.metadata import parse_site_metadata
+from richard.pages import parse_page
 from richard.parser import parse_episodes
 from richard.rss import format_duration, format_pub_date
 
@@ -25,15 +27,46 @@ def generate(input_dir: Path, output_dir: Path) -> None:
 
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Extract episode cover art to output directory
+    for ep in episodes:
+        if ep.cover_art_data:
+            ext = ".jpg" if ep.cover_art_mime == "image/jpeg" else ".png"
+            cover_name = Path(ep.filename).with_suffix(ext).name
+            (output_dir / cover_name).write_bytes(ep.cover_art_data)
+            ep.cover_art_path = cover_name
+
     env = Environment(
         loader=PackageLoader("richard", "templates"),
         autoescape=False,
     )
 
+    has_imprint = (input_dir / "imprint.md").exists()
+    has_privacy = (input_dir / "privacy.md").exists()
+
+    shared_context = {
+        "site": site,
+        "year": date.today().year,
+        "has_imprint": has_imprint,
+        "has_privacy": has_privacy,
+    }
+
     # Render HTML
     html_template = env.get_template("index.html")
-    html_content = html_template.render(site=site, episodes=episodes)
+    html_content = html_template.render(**shared_context, episodes=episodes)
     (output_dir / "index.html").write_text(html_content, encoding="utf-8")
+
+    # Render legal pages
+    page_template = env.get_template("page.html")
+    for page_name in ("imprint", "privacy"):
+        page_path = input_dir / f"{page_name}.md"
+        if page_path.exists():
+            page_title, page_content = parse_page(page_path)
+            page_html = page_template.render(
+                **shared_context, page_title=page_title, page_content=page_content
+            )
+            (output_dir / f"{page_name}.html").write_text(
+                page_html, encoding="utf-8"
+            )
 
     # Render RSS feed
     rss_template = env.get_template("feed.xml")
@@ -57,8 +90,3 @@ def generate(input_dir: Path, output_dir: Path) -> None:
         if cover_src.exists():
             shutil.copy2(cover_src, output_dir / site.cover_image)
 
-    for ep in episodes:
-        if ep.cover_art_path:
-            art_src = input_dir / ep.cover_art_path
-            if art_src.exists():
-                shutil.copy2(art_src, output_dir / ep.cover_art_path)

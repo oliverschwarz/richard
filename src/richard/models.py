@@ -13,6 +13,8 @@ class Episode:
     track_number: int | None = None
     description: str = ""
     cover_art_path: str | None = None
+    cover_art_data: bytes | None = None
+    cover_art_mime: str | None = None
 
 
 @dataclass

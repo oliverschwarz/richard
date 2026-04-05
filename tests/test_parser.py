@@ -36,6 +36,24 @@ def test_parse_episodes_dates(episodes_dir: Path):
     assert episodes[2].date == date(2026, 1, 1)
 
 
+def test_parse_episodes_same_date_sorted_by_track_number(tmp_path: Path):
+    """Episodes with the same date are sorted by track number (highest first)."""
+    from tests.conftest import create_tagged_mp3
+
+    create_tagged_mp3(
+        tmp_path / "a.mp3", title="Low Track", year="2026-03-01", track="1"
+    )
+    create_tagged_mp3(
+        tmp_path / "b.mp3", title="High Track", year="2026-03-01", track="5"
+    )
+    create_tagged_mp3(
+        tmp_path / "c.mp3", title="Mid Track", year="2026-03-01", track="3"
+    )
+
+    episodes = parse_episodes(tmp_path)
+    assert [ep.title for ep in episodes] == ["High Track", "Mid Track", "Low Track"]
+
+
 def test_parse_episodes_empty_dir(tmp_path: Path):
     episodes = parse_episodes(tmp_path)
     assert episodes == []

@@ -6,6 +6,10 @@ Richard is a simple static website generator for podcast websites. It reads the 
 
 - Extracts episode metadata from MP3 ID3 tags (title, artist, album, date, duration, track number, description, cover art)
 - Generates a mobile-first, semantic HTML5 podcast page with episodes sorted newest-first
+- Episode numbers displayed from ID3 track tags
+- Retro color scheme with automatic light/dark mode (follows system preference)
+- Optional imprint and privacy pages rendered from markdown files
+- Site footer with legal page links, RSS feed link, and copyright
 - Full-width sticky audio player at the bottom of the page
 - Valid RSS 2.0 feed with iTunes namespace (compatible with Spotify, Apple Podcasts, etc.)
 - Self-contained output directory — ready to deploy as-is
@@ -31,11 +35,13 @@ pip install -e .
 
 ### 1. Prepare your content directory
 
-Create a directory with your MP3 files and a `site.md` file:
+Create a directory with your MP3 files, a `site.md` file, and optionally `imprint.md` and `privacy.md`:
 
 ```
 my-podcast/
 ├── site.md
+├── imprint.md        (optional — generates imprint.html)
+├── privacy.md        (optional — generates privacy.html)
 ├── episode-001.mp3
 ├── episode-002.mp3
 └── episode-003.mp3
@@ -81,6 +87,23 @@ Richard reads the following ID3 tags from each MP3 file:
 
 Duration is calculated automatically from the audio data.
 
+#### Setting ID3 tags with ffmpeg
+
+Use ffmpeg to tag your MP3 files with the metadata Richard expects. To clear existing tags and set new ones:
+
+```bash
+ffmpeg -i input.mp3 -map_metadata -1 -c copy \
+  -metadata title="Episode Title" \
+  -metadata artist="Host Name" \
+  -metadata album="Podcast Name" \
+  -metadata date="2026-04-05" \
+  -metadata track="3" \
+  -metadata description="Episode description" \
+  output.mp3
+```
+
+The `-map_metadata -1` flag strips all existing tags before applying the new ones.
+
 ### 4. Generate the site
 
 ```bash
@@ -89,9 +112,11 @@ richard ./my-podcast -o ./output
 
 This creates a self-contained static site in `./output/` with:
 - `index.html` — the podcast page
-- `style.css` — styles
+- `style.css` — styles (retro palette, light/dark mode)
 - `player.js` — audio player
 - `feed.xml` — RSS feed
+- `imprint.html` — imprint page (if `imprint.md` exists)
+- `privacy.html` — privacy page (if `privacy.md` exists)
 - All MP3 files copied over
 
 ### CLI options
