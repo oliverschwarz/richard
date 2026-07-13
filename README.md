@@ -183,6 +183,27 @@ ruff check src/ tests/
 ruff format src/ tests/
 ```
 
+### Releasing
+
+Releases follow [Semantic Versioning](https://semver.org/) and are marked with an **annotated** git tag named `vX.Y.Z` (currently with a `-beta` suffix). To cut a release:
+
+1. Bump the version in **both** places (the two formats must stay in sync):
+   - `pyproject.toml` → PEP 440 form, e.g. `version = "0.3.4b1"`
+   - `src/richard/__init__.py` → display form, e.g. `__version__ = "0.3.4-beta"`
+2. Move the `[Unreleased]` changes in `CHANGELOG.md` into a new dated version section.
+3. Commit the version bump and changelog.
+4. Create an annotated tag whose message mirrors the changelog section:
+
+   ```bash
+   git tag -a v0.3.4-beta -m "Richard v0.3.4-beta"
+   ```
+
+5. Push the commit and the tag:
+
+   ```bash
+   git push && git push --tags
+   ```
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for a list of changes.
