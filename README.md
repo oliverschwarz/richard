@@ -47,6 +47,17 @@ my-podcast/
 └── episode-003.mp3
 ```
 
+#### File naming
+
+MP3 filenames are copied verbatim into the output and become part of each episode's URL in the RSS feed, so they must be URL-safe. Restrict names to the "unreserved" characters defined in [RFC 3986 §2.3](https://www.rfc-editor.org/rfc/rfc3986#section-2.3):
+
+- **lowercase letters `a–z`, digits `0–9`, and the hyphen `-`** as the word separator (kebab-case / "slug")
+- **no spaces, umlauts, ampersands, or other punctuation** — these require percent-encoding and break some podcast clients
+- **lowercase only** — many web servers are case-sensitive, so `S01E03.mp3` and `s01e03.mp3` are different files once deployed
+- **pad episode numbers with leading zeros** (`s01e03`, not `s1e3`) so files sort correctly
+
+Example: `s01e03-die-ki-toolbox.mp3`
+
 ### 2. Create `site.md`
 
 The `site.md` file uses YAML frontmatter to define your podcast metadata:
@@ -92,12 +103,16 @@ Richard reads the following ID3 tags from each MP3 file:
 | TIT2 (Title) | Episode title |
 | TPE1 (Artist) | Episode artist/host |
 | TALB (Album) | Podcast/album name |
-| TDRC/TYER (Date) | Episode date (YYYY or YYYY-MM-DD) |
+| TDRC/TYER (Date) | Episode date (`YYYY` or `YYYY-MM-DD`) |
 | TRCK (Track) | Episode number |
-| COMM (Comment) | Episode description |
+| COMM / TXXX (Comment) | Episode description |
 | APIC (Picture) | Episode cover art |
 
 Duration is calculated automatically from the audio data.
+
+> **Date format:** the date tag must be ISO 8601 — `YYYY` or `YYYY-MM-DD` (year first). Day-first values such as `17-07-2025` (DD-MM-YYYY) are **not** supported and will abort generation. Write `2025-07-17`.
+
+The episode **description** is taken from the first frame present, in this order: `TXXX:description`, then a standard `COMM` (comment) frame, then a non-standard `TXXX:comment` frame (some taggers, e.g. Logic Pro, write comments there).
 
 #### Setting ID3 tags with ffmpeg
 

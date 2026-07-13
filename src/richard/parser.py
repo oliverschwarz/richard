@@ -42,6 +42,12 @@ def parse_episode(path: Path) -> Episode:
             if key.startswith("COMM"):
                 description = str(tags[key])
                 break
+        # Fall back to the non-standard TXXX:comment frame that some
+        # taggers (e.g. Logic Pro) write instead of a real COMM frame.
+        if not description:
+            txxx_comment = tags.get("TXXX:comment")
+            if txxx_comment:
+                description = str(txxx_comment)
 
     cover_art_data = None
     cover_art_mime = None

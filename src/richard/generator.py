@@ -2,7 +2,7 @@ import shutil
 from datetime import date
 from pathlib import Path
 
-from jinja2 import Environment, PackageLoader
+from jinja2 import Environment, PackageLoader, select_autoescape
 
 from richard.metadata import parse_site_metadata
 from richard.pages import parse_page
@@ -37,7 +37,10 @@ def generate(input_dir: Path, output_dir: Path) -> None:
 
     env = Environment(
         loader=PackageLoader("richard", "templates"),
-        autoescape=False,
+        # Escape .html/.xml templates (so & < > in tag data are valid),
+        # but not .css/.js. page_content is trusted rendered HTML and is
+        # marked |safe in page.html.
+        autoescape=select_autoescape(),
     )
 
     has_imprint = (input_dir / "imprint.md").exists()

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.4-beta] - 2026-07-13
+
+### Fixed
+
+- RSS feed and HTML pages now escape special characters (`&`, `<`, `>`) in titles and descriptions; previously an `&` in a description produced an invalid feed
+
+### Added
+
+- Episode description now also read from the non-standard `TXXX:comment` frame (written by some taggers such as Logic Pro), after `TXXX:description` and `COMM`
+
+### Changed
+
+- Episode play button restyled: fixed 44px circular touch target with a soft tinted rest state that brightens on hover; the play/pause glyph swap no longer shifts the layout
+
+### Documentation
+
+- README: MP3 filename governance (RFC 3986 URL-safe naming) and clarified that dates must be ISO 8601 (`YYYY` or `YYYY-MM-DD`)
+
 ## [0.3.3-beta] - 2026-04-05
 
 ### Fixed
